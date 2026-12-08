@@ -70,8 +70,8 @@ const SVG={
 const T={ar:{eye:"جديد في مُدَّكر",h:"أربع إضافات جديدة.",items:[["تنبيهات مواقيت الصلاة","مفتاح واحد ينبّهك عند دخول وقت كل صلاة"],["مجمع الإذاعات","ستّ إذاعات قرآنية من ست دول في شاشة واحدة"],["حاسبة الزكاة","زكاة مالك في خطوتين، مع دليل مبسّط"],["حاسبة المواريث","أنصبة الورثة كسرًا، وسبب كل نصيب ودليله"]]},
 en:{eye:"New in Muddakir",h:"Four new additions.",items:[["Prayer time reminders","One switch alerts you as each prayer begins"],["Radio hub","Six Quran stations from six countries on one screen"],["Zakat calculator","Zakat on your wealth in two steps, with a simple guide"],["Inheritance calculator","Each heir's share as a fraction, with its reason and evidence"]]}};
 const ORDER=["bell","radio","zakat","scale"];
-function lang(){const t=document.querySelector(".mud-theme");return t&&t.classList.contains("is-rtl")?"ar":(document.documentElement.lang==="en"?"en":"ar")}
-function build(l){const t=T[l];const s=document.createElement("section");s.id="mud-new";s.className="mud-section";s.dataset.lang=l;
+function lang(){const t=document.querySelector(".mud-theme");if(t){if(t.classList.contains("is-ltr"))return "en";if(t.classList.contains("is-rtl"))return "ar"}const de=document.documentElement,b=document.body||de;const d=((de.getAttribute("dir")||b.getAttribute("dir")||"")+"").toLowerCase();if(d==="ltr")return "en";if(d==="rtl")return "ar";const l=((de.lang||b.lang||"")+"").toLowerCase();return l.indexOf("en")===0?"en":"ar"}
+function build(l){const t=T[l];const s=document.createElement("section");s.id="mud-new";s.className="mud-section";s.dataset.lang=l;s.setAttribute("dir",l==="en"?"ltr":"rtl");
  s.innerHTML='<p class="mud-eyebrow">'+t.eye+'</p><h2 class="mud-heading">'+t.h+'</h2><div class="mud-new-grid">'+t.items.map((it,i)=>'<article class="mud-new-card"><span class="mud-new-ico">'+SVG[ORDER[i]]+'</span><h3>'+it[0]+'</h3><p>'+it[1]+'</p></article>').join("")+'</div>';
  return s}
 let pend=false;
