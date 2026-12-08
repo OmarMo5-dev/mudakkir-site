@@ -30,7 +30,7 @@ html,body{overflow-x:clip}
 `;
 window.mudEnhanceHtml=function(h){h=prev?prev(h):h;return h.replace("</head>",()=>"<style>"+CSS+"</style></head>")};
 })();
-/* v13 (Dec 2026): new feature cards (prayer reminders, radio hub, zakat and inheritance calculators), refreshed khatma copy, hero intro and page date. Appended as its own IIFE so it composes with v12 above. */
+/* v13/v14 (Dec 2026): four new feature cards (prayer reminders, radio hub, zakat and inheritance calculators) at the front of the features carousel, a "new in Muddakir" band under the hero, refreshed khatma copy, hero intro and page date. Appended as its own IIFE so it composes with v12 above. */
 (()=>{
 const prev=window.mudEnhanceHtml;
 const esc=s=>s.replace(/[^\x20-\x7e]/g,c=>{const n=c.charCodeAt(0);return n<256?"\\x"+n.toString(16).toUpperCase().padStart(2,"0"):"\\u"+n.toString(16).toUpperCase().padStart(4,"0")});
@@ -48,13 +48,45 @@ const RADIO=item("radio","مجمع الإذاعات","Radio hub","ستّ إذا�
 const ZAKAT=item("zakat","حاسبة الزكاة","Zakat calculator","احسب زكاة مالك في خطوتين: أموالك والنصاب بسعر الذهب، ثم الحول؛ مع نتيجة مفصّلة ودليل زكاة داخل التطبيق.","Work out the zakat on your wealth in two steps, with the nisab tracked to the gold price, a detailed result and a built-in zakat guide.");
 const MIRATH=item("scale","حاسبة المواريث","Inheritance calculator","اقسم التركة بخطوات واضحة: كل وارث ونصيبه كسرًا، وسببه، ودليله من القرآن، مع ملخص تنسخه لطلب الفتوى.","Divide an estate in clear steps: every heir's share as a fraction, its reason and its evidence from the Quran, with a summary you can copy for a fatwa request.");
 const CHIPS=[{ar:"تنبيهات الصلاة",en:"Prayer reminders"},{ar:"مجمع الإذاعات",en:"Radio hub"},{ar:"حاسبة الزكاة",en:"Zakat calculator"},{ar:"حاسبة المواريث",en:"Inheritance calculator"}].map(c=>'{ar:'+J(c.ar)+',en:'+J(c.en)+'}').join(",");
+const CSS=`
+#mud-new{margin:8px 0 4px}
+#mud-new .mud-new-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:20px}
+#mud-new .mud-new-card{display:flex;flex-direction:column;gap:10px;padding:20px 18px;border-radius:24px;background:var(--mud-card,#fffdf6);border:1px solid var(--mud-hairline,rgba(43,36,18,.12));box-shadow:0 10px 28px rgba(43,36,18,.07)}
+.mud-theme.is-dark #mud-new .mud-new-card{box-shadow:0 10px 28px rgba(0,0,0,.4)}
+#mud-new .mud-new-ico{width:44px;height:44px;border-radius:15px;display:flex;align-items:center;justify-content:center;background:var(--mud-teal-soft,rgba(13,107,92,.12));color:var(--mud-gold,#a8842c)}
+#mud-new .mud-new-ico svg{display:block}
+#mud-new .mud-new-card h3{margin:0;font-size:17px;line-height:1.5;font-weight:700;color:var(--mud-ink,#2b2412)}
+#mud-new .mud-new-card p{margin:0;font-size:14px;line-height:1.85;color:var(--mud-ink-2,rgba(43,36,18,.68))}
+@media(max-width:980px){#mud-new .mud-new-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+@media(max-width:520px){#mud-new .mud-new-card{padding:15px 13px;border-radius:19px;gap:8px}#mud-new .mud-new-ico{width:38px;height:38px;border-radius:13px}#mud-new .mud-new-card h3{font-size:15px}#mud-new .mud-new-card p{font-size:12.5px;line-height:1.75}}
+@media(max-width:360px){#mud-new .mud-new-grid{grid-template-columns:1fr}}
+`;
+const RUNTIME=function(){
+const SVG={
+ bell:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2a6 6 0 0 0-6 6v3.6L4.6 16h14.8L18 12.8V9.2a6 6 0 0 0-6-6Z"/><path d="M9.8 19a2.2 2.2 0 0 0 4.4 0"/></svg>',
+ radio:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.6"/><path d="M7.4 8.2a5.4 5.4 0 0 0 0 7.6"/><path d="M16.6 8.2a5.4 5.4 0 0 1 0 7.6"/><path d="M4.4 5a10.4 10.4 0 0 0 0 14"/><path d="M19.6 5a10.4 10.4 0 0 1 0 14"/></svg>',
+ zakat:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6.6" rx="7" ry="2.6"/><path d="M5 6.6v4.2c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6V6.6"/><path d="M5 10.8v4.2c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6v-4.2"/></svg>',
+ scale:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.5v15"/><path d="M7.5 19.5h9"/><path d="M5 8h14"/><path d="M5 8 2.6 13.2h4.8L5 8Z"/><path d="M19 8l-2.4 5.2h4.8L19 8Z"/></svg>'};
+const T={ar:{eye:"جديد في مُدَّكر",h:"أربع إضافات جديدة.",items:[["تنبيهات مواقيت الصلاة","مفتاح واحد ينبّهك عند دخول وقت كل صلاة"],["مجمع الإذاعات","ستّ إذاعات قرآنية من ست دول في شاشة واحدة"],["حاسبة الزكاة","زكاة مالك في خطوتين، مع دليل مبسّط"],["حاسبة المواريث","أنصبة الورثة كسرًا، وسبب كل نصيب ودليله"]]},
+en:{eye:"New in Muddakir",h:"Four new additions.",items:[["Prayer time reminders","One switch alerts you as each prayer begins"],["Radio hub","Six Quran stations from six countries on one screen"],["Zakat calculator","Zakat on your wealth in two steps, with a simple guide"],["Inheritance calculator","Each heir's share as a fraction, with its reason and evidence"]]}};
+const ORDER=["bell","radio","zakat","scale"];
+function lang(){const t=document.querySelector(".mud-theme");return t&&t.classList.contains("is-rtl")?"ar":(document.documentElement.lang==="en"?"en":"ar")}
+function build(l){const t=T[l];const s=document.createElement("section");s.id="mud-new";s.className="mud-section";s.dataset.lang=l;
+ s.innerHTML='<p class="mud-eyebrow">'+t.eye+'</p><h2 class="mud-heading">'+t.h+'</h2><div class="mud-new-grid">'+t.items.map((it,i)=>'<article class="mud-new-card"><span class="mud-new-ico">'+SVG[ORDER[i]]+'</span><h3>'+it[0]+'</h3><p>'+it[1]+'</p></article>').join("")+'</div>';
+ return s}
+let pend=false;
+function ensure(){pend=false;const hero=document.getElementById("mud-top");if(!hero||!hero.parentNode)return;const l=lang();let s=document.getElementById("mud-new");
+ const ok=s&&s.dataset.lang===l&&s.parentNode===hero.parentNode&&s.previousElementSibling===hero;
+ if(!ok){if(s)s.remove();s=build(l);hero.parentNode.insertBefore(s,hero.nextSibling)}}
+function sched(){if(!pend){pend=true;requestAnimationFrame(ensure)}}
+new MutationObserver(sched).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["class","lang"]});
+document.addEventListener("DOMContentLoaded",sched);sched();
+};
 window.mudEnhanceHtml=function(h){
   h=prev?prev(h):h;
   try{
     h=rep(h,'switch(t){case"home":','switch(t){'+ICONS+'case"home":','icons');
-    h=rep(h,',{icon:"khatmah",title:',','+PRAYER+',{icon:"khatmah",title:','prayer-card');
-    h=rep(h,',{icon:"beads",title:',','+RADIO+',{icon:"beads",title:','radio-card');
-    h=rep(h,'}}];var Y0=[','}},'+ZAKAT+','+MIRATH+'];var Y0=[','calculator-cards');
+    h=rep(h,'B0=[{icon:"home",title:','B0=['+PRAYER+','+RADIO+','+ZAKAT+','+MIRATH+',{icon:"home",title:','cards-front');
     h=rep(h,',en:"Hadith"}],B0=[',',en:"Hadith"},'+CHIPS+'],B0=[','chips');
     h=rep(h,'en:"Set your daily wird and turn on its reminder, then follow your progress in the khatma plan until you earn a certificate of appreciation when you finish."','en:"Set your daily wird by page, quarter, hizb or juz, follow your progress day by day, and tap the finish-the-wird button so it is logged at once, until you earn the completion certificate."','khatma-en');
     h=rep(h,esc("حدّد وردك اليومي وفعّل تنبيهه، وتابع تقدمك في جدول الختمة حتى تنال شهادة تقدير عند إتمامها."),J("حدّد وردك اليومي بالصفحة أو الربع أو الحزب أو الجزء، وتابع تقدمك يومًا بيوم، واضغط «إتمام الورد» فيتسجّل فورًا، حتى تنال شهادة الإتمام.").slice(1,-1),'khatma-ar');
@@ -62,6 +94,8 @@ window.mudEnhanceHtml=function(h){
     h=rep(h,esc("مُدَّكر تطبيق إسلامي يجمع المصحف قراءةً واستماعًا، مواقيت الصلاة، الأذكار، الختمة، القبلة، والمكتبة الإسلامية، بهدوء وإتقان، ليرافقك من فجر يومك حتى منامك."),J("مُدَّكر تطبيق إسلامي يجمع المصحف قراءةً واستماعًا، مواقيت الصلاة وتنبيهاتها، الأذكار، الختمة، القبلة، المكتبة الإسلامية، وحاسبتي الزكاة والمواريث، بهدوء وإتقان، ليرافقك من فجر يومك حتى منامك.").slice(1,-1),'intro-ar');
     h=rep(h,'en:"This page was prepared on November 23, 2026. The screens shown are from the app itself."','en:"This page was prepared on December 8, 2026. The screens shown are from the app itself."','closing-en');
     h=rep(h,esc("أُعدّت هذه الصفحة في ٢٣ نوفمبر ٢٠٢٦."),J("أُعدّت هذه الصفحة في ٨ ديسمبر ٢٠٢٦.").slice(1,-1),'closing-ar');
+    h=h.replace("</head>",()=>'<style>'+CSS+'</style><script>('+RUNTIME.toString()+')()<\/script></head>');
+    done.push("ok:band");
   }catch(e){done.push("ERROR:"+e.message)}
   window.__V13=done;
   return h;
