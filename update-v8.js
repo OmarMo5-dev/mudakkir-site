@@ -23,7 +23,7 @@ const CSS=`
 `;
 function runtime(){
   const T={
-    ar:{eye:"جولة في التطبيق",h:"جولة في التطبيق.",intro:"لقطات حقيقية من مُدَّكر، مع شرح لما تراه في كل شاشة. غيّر الوضع من الأعلى لتراها بالوضع الفاتح أو الداكن."},
+    ar:{eye:"جولة في التطبيق",h:"جولة في التطبيق.",intro:"لقطات حقيقية من مُدَّكِر، مع شرح لما تراه في كل شاشة. غيّر الوضع من الأعلى لتراها بالوضع الفاتح أو الداكن."},
     en:{eye:"App tour",h:"A tour of the app.",intro:"Real screens from Muddakir, with a short note on what each one shows. Switch the theme at the top to see them in light or dark mode."}
   };
   const S=[

@@ -14,8 +14,8 @@ const CSS=`
 @media(min-width:1100px){#mud-new .mud-new-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media(min-width:701px) and (max-width:1099px){#mud-new .mud-new-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 #mud-gallery .tr-pod-imgs{display:flex;gap:18px;justify-content:center;direction:ltr}
-#mud-gallery .tr-pod-imgs img{width:min(240px,44%);height:auto;border-radius:26px;box-shadow:0 22px 46px var(--v9-shadow,rgba(43,36,18,.28))}
-@media(max-width:520px){#mud-gallery .tr-pod-imgs img{border-radius:19px}}
+#mud-gallery .tr-pod-imgs img{width:min(240px,44%);height:auto;box-sizing:border-box;padding:6px;background:var(--v9-bez,#14201b);border-radius:34px;box-shadow:0 26px 54px var(--v9-shadow,rgba(43,36,18,.28)),inset 0 0 0 2px rgba(255,255,255,.08)}
+@media(max-width:520px){#mud-gallery .tr-pod-imgs img{padding:5px;border-radius:28px}}
 `;
 const RUNTIME=function(){
 const T={ar:{card:["المكتبة الصوتية والبودكاست","9 مصادر و1,852 حلقة في تبويب واحد"],
@@ -99,6 +99,9 @@ window.mudEnhanceHtml=function(h){
     h=rep(h,"December 8, 2026","December 12, 2026","date-en");
     h=rep(h,"٨ ديسمبر ٢٠٢٦","١٢ ديسمبر ٢٠٢٦","date-ar");
     h=h.replace("</head>",()=>'<style>'+CSS+'</style><script>('+RUNTIME.toString()+')()<\/script></head>');
+    /* 8. app name spelling: مُدَّكر -> مُدَّكِر everywhere in base page (literal + unicode-escaped) */
+    h=h.split("مُدَّكر").join("مُدَّكِر");
+    h=h.split(esc("مُدَّكر")).join(J("مُدَّكِر").slice(1,-1));
     done.push("ok:runtime");
   }catch(e){done.push("ERROR:"+e.message)}
   window.__V14=done;
