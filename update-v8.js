@@ -44,9 +44,7 @@ function runtime(){
    {k:["tas1","tas2"],ar:["السبحة والأدعية","سبّح وادعُ بسهولة","عدّاد للتسبيح، وأدعية مصنفة في أقسام تصل إليها بسرعة.",["سبحة بعدّاد","أدعية مصنفة","اختيار الذكر الذي تريده"]],
      en:["Tasbeeh and duas","Count tasbeeh and find duas","A tasbeeh counter, and duas sorted into sections you can reach quickly.",["A tasbeeh counter","Duas sorted by topic","Choose the dhikr you want"]],alt:["السبحة","الأدعية"]},
    {k:["asm1","asm2"],ar:["أسماء الله والأسئلة","تعلّم واختبر نفسك","اقرأ شرح أسماء الله الحسنى، ثم جرّب أسئلة دينية واعرف إن كانت إجابتك صحيحة فورًا.",["شرح كل اسم من أسماء الله الحسنى","أسئلة دينية للاختبار","تقييم فوري للإجابة"]],
-     en:["Names of Allah and quiz","Learn, then test yourself","Read the meaning of the Names of Allah, then try religious questions and see at once whether your answer is right.",["Meaning of each Name of Allah","Religious quiz questions","Instant feedback on each answer"]],alt:["أسماء الله الحسنى","الأسئلة"]},
-   {k:["spl1"],ar:["شاشة البداية","بداية هادئة في كل مرة","يستقبلك التطبيق بشعاره واسمه وجملة «عبادتك وعلمك في مكان واحد» قبل أن يفتح على الرئيسية.",["شعار مُدَّكِر في المنتصف","اسم التطبيق وجملته","تظهر عند فتح التطبيق ثم تختفي بهدوء"]],
-     en:["Splash screen","A calm start every time","The app greets you with its logo, its name and the line \u201cYour worship and knowledge in one place\u201d before opening on Home.",["The Muddakir logo in the centre","The app name and its line","Shown on launch, then fades away gently"]],alt:["شاشة بداية مُدَّكِر"]}
+     en:["Names of Allah and quiz","Learn, then test yourself","Read the meaning of the Names of Allah, then try religious questions and see at once whether your answer is right.",["Meaning of each Name of Allah","Religious quiz questions","Instant feedback on each answer"]],alt:["أسماء الله الحسنى","الأسئلة"]}
   ];
   function lang(){const t=document.querySelector(".mud-theme");return t&&t.classList.contains("is-rtl")?"ar":(document.documentElement.lang==="en"?"en":"ar")}
   function dark(){return !!document.querySelector(".mud-theme.is-dark")}
