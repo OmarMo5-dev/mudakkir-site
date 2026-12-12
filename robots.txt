@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://omarmo5-dev.github.io/mudakkir-site/sitemap.xml
