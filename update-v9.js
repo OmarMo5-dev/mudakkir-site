@@ -1,7 +1,7 @@
 (()=>{
 const prev=window.mudEnhanceHtml;
 const runtime=()=>{
-const APP_URL="https://muddakir-git-muse-web-desktop-flutter-engineering-lab.vercel.app/";
+const APP_URL="https://muddakir-flutter-engineering-lab.vercel.app/";
 const CSS=`
 .mud-theme{--v9-gold:#a8842c;--v9-ink:#2b2412;--v9-mut:rgba(43,36,18,.68);--v9-ring:rgba(168,132,44,.34);--v9-bez:#14201b;--v9-shadow:rgba(43,36,18,.28)}
 .mud-theme.is-dark{--v9-gold:#cba550;--v9-ink:#f3ecda;--v9-mut:rgba(243,236,218,.72);--v9-ring:rgba(203,165,80,.4);--v9-bez:#05100c;--v9-shadow:rgba(0,0,0,.6)}
