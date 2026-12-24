@@ -143,3 +143,68 @@
   [400,1500,3000,6000].forEach(function(ms){setTimeout(fix,ms);});
   fix();
 })();
+
+/* v22 - full language flip, no mixed leftovers + phones fit mobile */
+(function(){
+  var PAIRS=[
+    ["مُدَّكِر — ختمة وأذكار وبودكاست","Muddakir — Khatma, Adhkar & Podcasts"],
+    ["حمّله الآن من Google Play","Get it now on Google Play"],
+    ["حمّله مجانًا","Download free"],
+    ["متاح الآن على Google Play — حمّله مجانًا.","Now live on Google Play — download it free."],
+    ["متاح الآن مجانًا على Google Play.","Now free on Google Play."],
+    ["يومك الإيماني في مكان واحد.","Your day of worship, in one place."],
+    ["جرّب التطبيق","Try the app"],
+    ["المكتبة الإسلامية","Islamic Library"],
+    ["المكتبة الصوتية","Audio Library"],
+    ["مواقيت الصلاة","Prayer Times"],
+    ["أذكار الصباح والمساء","Morning & Evening Adhkar"],
+    ["حاسبة الزكاة","Zakat Calculator"],
+    ["حاسبة المواريث","Inheritance Calculator"],
+    ["إذاعات قرآنية","Quran Radios"],
+    ["قصص الأنبياء","Prophets' Stories"],
+    ["أسماء الله الحسنى","Names of Allah"],
+    ["حصن المسلم","Hisn al-Muslim"],
+    ["دليل الميراث","Inheritance Guide"],
+    ["أسئلة دينية متنوعة","Religious Questions"],
+    ["كتب الأحاديث","Hadith Books"],
+    ["السبحة","Sebha"],
+    ["الأدعية","Duas"],
+    ["القبلة","Qibla"],
+    ["الختمة","Khatma"],
+    ["البودكاست","Podcasts"],
+    ["الأذكار","Adhkar"],
+    ["القرآن الكريم","The Holy Quran"],
+    ["مجانًا وبدون إعلانات","Free, with no ads"]
+  ];
+  function isEn(){
+    var l=(document.documentElement.lang||"").toLowerCase();
+    return l.indexOf("en")===0||document.documentElement.dir==="ltr"&&l.indexOf("ar")!==0;
+  }
+  function flip(){
+    var en=isEn();
+    var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;
+    while((n=w.nextNode())){
+      if(!n.nodeValue)continue;
+      var t=n.nodeValue;
+      PAIRS.forEach(function(p){
+        t=en?t.split(p[0]).join(p[1]):t.split(p[1]).join(p[0]);
+      });
+      if(t!==n.nodeValue)n.nodeValue=t;
+    }
+    document.querySelectorAll("img[alt]").forEach(function(im){
+      PAIRS.forEach(function(p){
+        if(en&&im.alt.indexOf(p[0])>-1)im.alt=im.alt.split(p[0]).join(p[1]);
+        if(!en&&im.alt.indexOf(p[1])>-1)im.alt=im.alt.split(p[1]).join(p[0]);
+      });
+    });
+    document.title=en?"Muddakir — Khatma, Adhkar & Podcasts":"مُدَّكِر — ختمة وأذكار وبودكاست | Muddakir";
+  }
+  var css="@media(max-width:820px){.tr-f{width:168px}.tr-a{left:calc(50% - 160px)}.tr-b{left:calc(50% - 8px)}}"+
+          "@media(max-width:420px){#v9-stage{transform:scale(.52);margin-bottom:-192px}.tr-ph{height:380px}.tr-f{width:150px}.tr-a{left:calc(50% - 144px)}.tr-b{left:calc(50% - 6px);top:34px}}";
+  var s=document.createElement("style");s.id="mud-v22";s.textContent=css;
+  (document.head||document.documentElement).appendChild(s);
+  try{new MutationObserver(flip).observe(document.documentElement,{attributes:true,attributeFilter:["lang","dir","class"]});}catch(e){}
+  document.addEventListener("click",function(){[50,300,800].forEach(function(ms){setTimeout(flip,ms);});},true);
+  var i=0,iv=setInterval(function(){flip();if(++i>40)clearInterval(iv);},600);
+  flip();
+})();
