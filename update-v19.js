@@ -253,3 +253,26 @@
   var s=document.createElement("style");s.id="mud-v24";s.textContent=css;
   (document.head||document.documentElement).appendChild(s);
 })();
+
+/* v25 - smooth scroll reveal */
+(function(){
+  var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var css=".mud-reveal{opacity:0;transform:translateY(26px);transition:opacity .65s ease,transform .65s ease;will-change:opacity,transform}"+
+          ".mud-reveal.mud-in{opacity:1;transform:none}"+
+          "@media(prefers-reduced-motion:reduce){.mud-reveal{opacity:1;transform:none;transition:none}}";
+  var s=document.createElement("style");s.id="mud-v25";s.textContent=css;
+  (document.head||document.documentElement).appendChild(s);
+  if(reduce||!("IntersectionObserver" in window))return;
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){if(e.isIntersecting)e.target.classList.add("mud-in");else e.target.classList.remove("mud-in");});
+  },{threshold:.12,rootMargin:"0px 0px -6% 0px"});
+  function scan(){
+    document.querySelectorAll(".tr-sec,.mud-card,[class*='card'],section").forEach(function(el){
+      if(el.dataset.mudReveal||el.closest("#v9-stage"))return;
+      el.dataset.mudReveal="1";el.classList.add("mud-reveal");io.observe(el);
+    });
+  }
+  var i=0,iv=setInterval(function(){scan();if(++i>30)clearInterval(iv);},700);
+  [500,1800,4000].forEach(function(ms){setTimeout(scan,ms);});
+  scan();
+})();
