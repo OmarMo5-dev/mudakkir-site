@@ -128,3 +128,18 @@
   [400,1200,2500,4500,8000].forEach(function(ms){setTimeout(run,ms);});
   run();
 })();
+
+/* v21 - reciters count 195 */
+(function(){
+  function fix(){
+    var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;
+    while((n=w.nextNode())){
+      if(n.nodeValue&&/175|١٧٥/.test(n.nodeValue)&&/قارئ|قرّاء|قراء|reciter/i.test(n.nodeValue)){
+        n.nodeValue=n.nodeValue.replace(/175/g,"195").replace(/١٧٥/g,"١٩٥");
+      }
+    }
+  }
+  var i=0,iv=setInterval(function(){fix();if(++i>50)clearInterval(iv);},500);
+  [400,1500,3000,6000].forEach(function(ms){setTimeout(fix,ms);});
+  fix();
+})();
