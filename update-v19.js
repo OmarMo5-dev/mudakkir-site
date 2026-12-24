@@ -208,3 +208,34 @@
   var i=0,iv=setInterval(function(){flip();if(++i>40)clearInterval(iv);},600);
   flip();
 })();
+
+/* v23 - no duplicate screenshots; prayer section one phone */
+(function(){
+  function phoneOf(img){return img.closest(".tr-f,.v9-ph")||img.parentElement;}
+  function dedupe(){
+    document.querySelectorAll(".tr-sec,section").forEach(function(sec){
+      var imgs=Array.prototype.slice.call(sec.querySelectorAll(".tr-ph img, .tr-f img"));
+      if(imgs.length<2)return;
+      var txt=sec.textContent||"";
+      var isPrayer=/مواقيت الصلاة|Prayer Times/.test(txt);
+      var seen={},removed=false;
+      imgs.forEach(function(im){
+        var key=im.getAttribute("data-tr")||im.src;
+        if(seen[key]||isPrayer&&removed!==false&&imgs.indexOf(im)>0){
+          var ph=phoneOf(im);if(ph&&ph.parentNode)ph.parentNode.removeChild(ph);removed=true;
+        }else{seen[key]=1;if(isPrayer)removed=false;}
+      });
+      if(isPrayer){
+        var left=sec.querySelectorAll(".tr-f");
+        if(left.length>1){for(var i=1;i<left.length;i++)left[i].remove();}
+        if(left[0]){left[0].classList.remove("tr-a","tr-b");left[0].classList.add("tr-single");}
+      }else if(removed){
+        var rest=sec.querySelectorAll(".tr-f");
+        if(rest.length===1){rest[0].classList.remove("tr-a","tr-b");rest[0].classList.add("tr-single");}
+      }
+    });
+  }
+  var i=0,iv=setInterval(function(){dedupe();if(++i>40)clearInterval(iv);},600);
+  [400,1500,3000,6000,10000].forEach(function(ms){setTimeout(dedupe,ms);});
+  dedupe();
+})();
