@@ -61,9 +61,7 @@
       metas[j].content=(metas[j].content||"").replace(/قريبًا على Google Play\.?/,"متاح الآن مجانًا على Google Play.");
     }
   }
-  var tries=0,iv=setInterval(function(){fixText();if(++tries>60)clearInterval(iv);},400);
   [300,1000,2000,3500,6000,10000].forEach(function(ms){setTimeout(fixText,ms);});
-  try{new MutationObserver(function(){fixText();}).observe(document.body,{childList:true,subtree:true});}catch(e){}
   fixText();
 })();
 
@@ -72,13 +70,10 @@
   var DESC="مُدَّكِر — ختمة وأذكار وبودكاست";
   var css=[
     ".mud-desc{font-weight:800;color:#cba550;letter-spacing:.01em;margin-top:2px}",
-    ".mud-verses{overflow:hidden!important;overflow-x:hidden!important;scrollbar-width:none;background:linear-gradient(135deg,#115843,#0c3f31)!important;border:1px solid rgba(203,165,80,.45)!important;border-radius:22px!important;padding:14px 0!important}",
+    ".mud-verses{overflow-x:auto;scrollbar-width:none;background:linear-gradient(135deg,#115843,#0c3f31)!important;border:1px solid rgba(203,165,80,.45)!important;border-radius:22px!important;padding:14px 0!important}",
     ".mud-verses::-webkit-scrollbar{display:none}",
-    ".mud-verses{direction:ltr}",".mud-verses-track{display:flex;gap:18px;width:max-content;animation:mudMarquee 45s linear infinite;padding-inline:12px;direction:ltr}",
-    ".mud-verses:hover .mud-verses-track{animation-play-state:paused}",
-    ".mud-verses-track>*{flex:0 0 auto;background:rgba(248,244,235,.08)!important;border:1px solid rgba(203,165,80,.35)!important;border-radius:16px!important;color:#f8f4eb!important;font-family:Amiri,'Traditional Arabic',serif!important;font-size:20px!important;line-height:2!important;padding:10px 22px!important;max-width:520px;white-space:normal;direction:rtl;text-align:center}",
-    "@keyframes mudMarquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}",
-    "@media(prefers-reduced-motion:reduce){.mud-verses-track{animation:none}}"
+    ".mud-verses{direction:ltr}",".mud-verses-track{display:flex;gap:18px;width:max-content;padding-inline:12px;direction:ltr}",
+        ".mud-verses-track>*{flex:0 0 auto;background:rgba(248,244,235,.08)!important;border:1px solid rgba(203,165,80,.35)!important;border-radius:16px!important;color:#f8f4eb!important;font-family:Amiri,'Traditional Arabic',serif!important;font-size:20px!important;line-height:2!important;padding:10px 22px!important;max-width:520px;white-space:normal;direction:rtl;text-align:center}",
   ].join("\n");
   function style(){
     if(document.getElementById("mud-v20"))return;
@@ -153,7 +148,6 @@
     if(document.title.indexOf("ختمة")<0)document.title="مُدَّكِر — ختمة وأذكار وبودكاست | Muddakir";
   }
   function run(){style();descriptor();verses();meta();}
-  var n=0,iv=setInterval(function(){run();if(++n>50)clearInterval(iv);},500);
   [400,1200,2500,4500,8000].forEach(function(ms){setTimeout(run,ms);});
   run();
 })();
@@ -168,7 +162,6 @@
       }
     }
   }
-  var i=0,iv=setInterval(function(){fix();if(++i>50)clearInterval(iv);},500);
   [400,1500,3000,6000].forEach(function(ms){setTimeout(fix,ms);});
   fix();
 })();
@@ -232,9 +225,7 @@
           "@media(max-width:420px){#v9-stage{transform:scale(.52);margin-bottom:-192px}.tr-ph{height:380px}.tr-f{width:150px}.tr-a{left:calc(50% - 144px)}.tr-b{left:calc(50% - 6px);top:34px}}";
   var s=document.createElement("style");s.id="mud-v22";s.textContent=css;
   (document.head||document.documentElement).appendChild(s);
-  try{new MutationObserver(flip).observe(document.documentElement,{attributes:true,attributeFilter:["lang","dir","class"]});}catch(e){}
   document.addEventListener("click",function(){[50,300,800].forEach(function(ms){setTimeout(flip,ms);});},true);
-  var i=0,iv=setInterval(function(){flip();if(++i>40)clearInterval(iv);},600);
   flip();
 })();
 
@@ -264,7 +255,6 @@
       }
     });
   }
-  var i=0,iv=setInterval(function(){dedupe();if(++i>40)clearInterval(iv);},600);
   [400,1500,3000,6000,10000].forEach(function(ms){setTimeout(dedupe,ms);});
   dedupe();
 })();
@@ -283,52 +273,3 @@
   (document.head||document.documentElement).appendChild(s);
 })();
 
-/* v25 - smooth scroll reveal (progressive enhancement: content is
-   visible by default; only elements well below the fold are pre-hidden,
-   and every path reveals them again - IO, scroll, resize, timeout). */
-(function(){
-  var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var css=".mud-reveal{transition:opacity .65s ease,transform .65s ease}"+
-          ".mud-reveal.mud-pre{opacity:0;transform:translateY(26px)}"+
-          "@media(prefers-reduced-motion:reduce){.mud-reveal.mud-pre{opacity:1;transform:none;transition:none}}";
-  var s=document.createElement("style");s.id="mud-v25";s.textContent=css;
-  (document.head||document.documentElement).appendChild(s);
-  if(reduce)return;
-  var pending=[];
-  function reveal(el){el.classList.remove("mud-pre");var i=pending.indexOf(el);if(i>-1)pending.splice(i,1);}
-  function check(){
-    var vh=window.innerHeight||document.documentElement.clientHeight||800;
-    pending.slice().forEach(function(el){
-      var r=el.getBoundingClientRect();
-      if(r.top<vh*0.95&&r.bottom>0)reveal(el);
-    });
-  }
-  var io=null;
-  if("IntersectionObserver" in window){
-    io=new IntersectionObserver(function(es){
-      es.forEach(function(e){if(e.isIntersecting||e.intersectionRatio>0)reveal(e.target);});
-    },{threshold:0,rootMargin:"0px 0px 12% 0px"});
-  }
-  function scan(){
-    var vh=window.innerHeight||800;
-    document.querySelectorAll(".tr-sec,.mud-card,.mud-new-card,.mud-n-card").forEach(function(el){
-      if(el.dataset.mudReveal)return;
-      el.dataset.mudReveal="1";el.classList.add("mud-reveal");
-      var r=el.getBoundingClientRect();
-      /* Only pre-hide if clearly below the fold and not a huge section
-         (tall sections may never reach an IO threshold). */
-      if(r.top>vh*1.05&&r.height<vh*1.6){
-        el.classList.add("mud-pre");pending.push(el);
-        if(io)io.observe(el);
-      }
-    });
-    check();
-  }
-  window.addEventListener("scroll",check,{passive:true});
-  window.addEventListener("resize",check);
-  /* Safety net: nothing may stay hidden, whatever the browser does. */
-  setTimeout(function(){pending.slice().forEach(reveal);},3500);
-  var i=0,iv=setInterval(function(){scan();if(++i>30)clearInterval(iv);},700);
-  [500,1800,4000].forEach(function(ms){setTimeout(scan,ms);});
-  scan();
-})();
