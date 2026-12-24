@@ -23,6 +23,8 @@ function nav(){const t=TXT[lang()];const n=document.querySelector(".mud-nav");if
 function ensure(){style();hero();gallery();podImgs();nav();const exp=document.getElementById("mud-experience");if(!exp)return;const cur=document.getElementById("mud-assistant");
  if(!(cur&&cur.dataset.lang===lang()&&cur.parentNode===exp.parentNode)){if(cur)cur.remove();exp.parentNode.insertBefore(build(),exp)}}
 if(document.readyState!=="loading")ensure();else document.addEventListener("DOMContentLoaded",ensure);
+document.addEventListener("click",function(e){var t=e.target;if(t&&t.closest&&t.closest(".mud-lang-btn,.mud-theme-btn")){setTimeout(ensure,60);setTimeout(ensure,400);setTimeout(ensure,1200)}},true);
+setInterval(ensure,4000);
 [250,700,1500,2600,4000].forEach(t=>setTimeout(ensure,t));
 let t=null;new MutationObserver(()=>{clearTimeout(t);t=setTimeout(ensure,80)}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["class","lang"]});
 })();
