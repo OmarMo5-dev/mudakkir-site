@@ -66,3 +66,65 @@
   try{new MutationObserver(function(){fixText();}).observe(document.body,{childList:true,subtree:true});}catch(e){}
   fixText();
 })();
+
+/* v20 - descriptor, verses marquee in identity colors */
+(function(){
+  var DESC="مُدَّكِر — ختمة وأذكار وبودكاست";
+  var css=[
+    ".mud-desc{font-weight:800;color:#cba550;letter-spacing:.01em;margin-top:2px}",
+    ".mud-verses{overflow:hidden!important;overflow-x:hidden!important;scrollbar-width:none;background:linear-gradient(135deg,#115843,#0c3f31)!important;border:1px solid rgba(203,165,80,.45)!important;border-radius:22px!important;padding:14px 0!important}",
+    ".mud-verses::-webkit-scrollbar{display:none}",
+    ".mud-verses-track{display:flex;gap:18px;width:max-content;animation:mudMarquee 60s linear infinite;padding-inline:12px}",
+    ".mud-verses:hover .mud-verses-track{animation-play-state:paused}",
+    ".mud-verses-track>*{flex:0 0 auto;background:rgba(248,244,235,.08)!important;border:1px solid rgba(203,165,80,.35)!important;border-radius:16px!important;color:#f8f4eb!important;font-family:Amiri,'Traditional Arabic',serif!important;font-size:20px!important;line-height:2!important;padding:10px 22px!important;max-width:520px;white-space:normal}",
+    "@keyframes mudMarquee{from{transform:translateX(0)}to{transform:translateX(50%)}}",
+    "@media(prefers-reduced-motion:reduce){.mud-verses-track{animation:none}}"
+  ].join("\n");
+  function style(){
+    if(document.getElementById("mud-v20"))return;
+    var s=document.createElement("style");s.id="mud-v20";s.textContent=css;
+    (document.head||document.documentElement).appendChild(s);
+  }
+  function descriptor(){
+    if(document.querySelector(".mud-desc"))return;
+    var h=document.querySelector("h1");
+    var anchor=h;
+    if(!anchor){
+      var imgs=document.querySelectorAll("img");
+      for(var i=0;i<imgs.length;i++){if(/logo|مُدَّكِر|mudakkir/i.test((imgs[i].alt||"")+(imgs[i].src||""))){anchor=imgs[i];break;}}
+    }
+    if(!anchor)return;
+    var d=document.createElement("div");d.className="mud-desc";d.textContent=DESC;
+    anchor.parentNode.insertBefore(d,anchor.nextSibling);
+  }
+  function verses(){
+    var els=document.querySelectorAll("[class*='verse'],[class*='ayah'],[class*='aya'],[class*='marquee'],[class*='ticker']");
+    var targets=[];
+    els.forEach(function(e){if(e.children.length>1&&!e.classList.contains("mud-verses"))targets.push(e);});
+    if(!targets.length){
+      document.querySelectorAll("div,section,ul").forEach(function(e){
+        var t=e.textContent||"";
+        if(e.children.length>2&&t.indexOf("﴿")>-1&&t.length<4000&&!e.classList.contains("mud-verses"))targets.push(e);
+      });
+      targets=targets.slice(-1);
+    }
+    targets.forEach(function(e){
+      if(e.dataset.mudMarquee)return;e.dataset.mudMarquee="1";
+      e.classList.add("mud-verses");
+      var track=document.createElement("div");track.className="mud-verses-track";
+      var kids=Array.prototype.slice.call(e.children);
+      kids.forEach(function(k){track.appendChild(k);});
+      kids.forEach(function(k){track.appendChild(k.cloneNode(true));});
+      e.appendChild(track);
+    });
+  }
+  function meta(){
+    var desc="مُدَّكِر — ختمة وأذكار وبودكاست: مصحف للقراءة والاستماع، مواقيت الصلاة والقبلة، أذكار، كتب الحديث، مكتبة إسلامية، سبحة وأدعية، حاسبتا الزكاة والمواريث، وإذاعات قرآنية. متاح الآن مجانًا على Google Play.";
+    document.querySelectorAll('meta[name="description"],meta[property="og:description"],meta[name="twitter:description"]').forEach(function(m){m.content=desc;});
+    if(document.title.indexOf("ختمة")<0)document.title="مُدَّكِر — ختمة وأذكار وبودكاست | Muddakir";
+  }
+  function run(){style();descriptor();verses();meta();}
+  var n=0,iv=setInterval(function(){run();if(++n>50)clearInterval(iv);},500);
+  [400,1200,2500,4500,8000].forEach(function(ms){setTimeout(run,ms);});
+  run();
+})();
