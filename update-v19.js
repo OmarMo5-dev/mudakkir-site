@@ -239,3 +239,17 @@
   [400,1500,3000,6000,10000].forEach(function(ms){setTimeout(dedupe,ms);});
   dedupe();
 })();
+
+/* v24 - realistic phone frames, screenshots exact fit */
+(function(){
+  var css=[
+    ".tr-f,.v9-ph{padding:10px!important;border-radius:44px!important;background:linear-gradient(145deg,#2a2f2c,#0b0f0d 55%,#1d2320)!important;box-shadow:0 30px 60px rgba(0,0,0,.35),inset 0 0 0 2px rgba(255,255,255,.14),inset 0 0 0 5px #050807!important;position:absolute}",
+    ".tr-f::before,.v9-ph::before{content:'';position:absolute;top:16px;left:50%;transform:translateX(-50%);width:26%;height:18px;background:#050807;border-radius:999px;z-index:5;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}",
+    ".tr-f::after,.v9-ph::after{content:'';position:absolute;right:-3px;top:22%;width:3px;height:74px;border-radius:3px;background:#39413c;box-shadow:0 92px 0 #39413c}",
+    ".tr-f img,.v9-ph img{display:block;width:100%!important;height:auto!important;aspect-ratio:440/971;object-fit:contain!important;border-radius:36px!important;background:#f6fffb}",
+    ".is-dark .tr-f img,.is-dark .v9-ph img{background:#0c1512}",
+    "@media(max-width:420px){.tr-f,.v9-ph{padding:8px!important;border-radius:38px!important}.tr-f img,.v9-ph img{border-radius:31px!important}}"
+  ].join("\n");
+  var s=document.createElement("style");s.id="mud-v24";s.textContent=css;
+  (document.head||document.documentElement).appendChild(s);
+})();
